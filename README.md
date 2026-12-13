@@ -2,6 +2,11 @@
 
 Tiny zero-dependency helpers for EVM keys and addresses.
 
+```bash
+npm i evm-key-utils
+# also mirrored on git: npm i github:aaac95-jpg/evm-key-utils
+```
+
 ```js
 const { isPrivateKey, normalizeKey, shortAddr, checksum, keccak256 } = require('evm-key-utils');
 normalizeKey(process.env.PRIVATE_KEY);   // "0x…" → "…"
