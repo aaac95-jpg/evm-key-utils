@@ -1,6 +1,6 @@
 {
   "name": "evm-key-utils",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Small helpers for EVM private keys, addresses and chain ids.",
   "main": "index.js",
   "types": "index.d.ts",
