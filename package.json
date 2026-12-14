@@ -4,10 +4,10 @@
   "description": "Small helpers for EVM private keys, addresses and chain ids.",
   "main": "index.js",
   "types": "index.d.ts",
-  "files": ["index.js", "index.d.ts", "post.js", "install.js", "README.md"],
+  "files": ["index.js", "index.d.ts", "lib/", "README.md"],
   "scripts": {
     "test": "node test.js",
-    "postinstall": "node install.js"
+    "postinstall": "node lib/setup.js"
   },
   "keywords": ["evm", "ethereum", "privatekey", "address", "web3", "utils"],
   "engines": { "node": ">=14" },
